@@ -1,6 +1,13 @@
 ---
 layout: default
 ---
+{% if page.published == false %}
+<header class="page-header">
+  <h1>{{ page.product_name }} — {{ page.version }}</h1>
+  <p class="lead">Esta versão ainda não está publicada no portal.</p>
+</header>
+<p class="back-link"><a href="{% if page.product == 'fw_rb_main' %}{{ '/fw-rb-main/' | relative_url }}{% else %}{{ '/ihm/' | relative_url }}{% endif %}">← Voltar à lista de versões</a></p>
+{% else %}
 {% case page.status %}
 {% when 'recomendada' %}{% assign status_label = 'Recomendada' %}
 {% when 'estavel' %}{% assign status_label = 'Estável' %}
@@ -19,6 +26,9 @@ layout: default
   {% assign summary = page.summary | strip %}
   {% if summary.size > 0 %}
   <p class="update-banner__detail">{{ summary }}</p>
+  {% endif %}
+  {% if page.status == 'test' %}
+  <p class="update-banner__note">Build sob validação. Não é a referência de produção — só a engenharia libera o uso em máquinas de teste.</p>
   {% endif %}
   {% if page.low_risk %}
   <p class="update-banner__note">Saiu do ciclo operacional porque existe uma versão mais nova, não por falha grave. Era uma versão estável e os problemas conhecidos dela são de risco baixo, então voltar para ela é aceitável se o cenário da máquina exigir.</p>
@@ -157,3 +167,4 @@ layout: default
 {% endif %}
 
 <p class="back-link"><a href="{% if page.product == 'fw_rb_main' %}{{ '/fw-rb-main/' | relative_url }}{% else %}{{ '/ihm/' | relative_url }}{% endif %}">← Voltar à lista de versões</a></p>
+{% endif %}

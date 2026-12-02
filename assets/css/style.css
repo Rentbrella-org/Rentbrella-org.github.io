@@ -491,15 +491,16 @@ h3 { font-size: 1.1rem; margin: 1rem 0 0.5rem; }
 .update-banner--estavel,
 .update-banner--maintenance,
 .update-banner--optional {
-  background: var(--color-depends-bg);
-  color: #664d03;
-  border: 2px solid var(--color-depends);
+  background: #e7f1ff;
+  color: #084298;
+  border: 2px solid #6ea8fe;
 }
 
-.update-banner--test {
-  background: #cff4fc;
-  color: #055160;
-  border: 2px solid #9eeaf9;
+.update-banner--test,
+.update-banner--teste {
+  background: #fff3cd;
+  color: #664d03;
+  border: 2px solid #ffc107;
 }
 
 .update-banner--neutral {
@@ -548,15 +549,15 @@ h3 { font-size: 1.1rem; margin: 1rem 0 0.5rem; }
 .badge-recomendada,
 .badge-recommended { background: #d1e7dd; color: #0f5132; }
 .badge-test,
-.badge-teste { background: #cff4fc; color: #055160; }
+.badge-teste { background: #fff3cd; color: #664d03; }
 .badge-planejada { background: #e9ecef; color: #495057; }
 .badge-conceito { background: #e7e3f5; color: #4a3a7a; }
 .badge-desenvolvimento { background: #fff3cd; color: #664d03; }
 .badge-lancado { background: #d1e7dd; color: #0f5132; }
 .badge-estavel,
 .badge-optional,
-.badge-maintenance { background: #fff3cd; color: #664d03; }
-.badge-danificada { background: #f8d7da; color: #842029; border: 1px solid #dc3545; }
+.badge-maintenance { background: #e7f1ff; color: #084298; }
+.badge-danificada { background: #f8d7da; color: #842029; }
 .badge-obsolete,
 .badge-descontinuada { background: #f8d7da; color: #842029; }
 .badge-low-risk {
@@ -569,6 +570,7 @@ h3 { font-size: 1.1rem; margin: 1rem 0 0.5rem; }
 .badge-impact-recommended { background: #d1e7dd; color: #0f5132; }
 .badge-impact-group { background: #ffe5d0; color: #984c0c; }
 .badge-impact-mandatory { background: #f8d7da; color: #842029; }
+.badge-impact-test { background: #fff3cd; color: #664d03; }
 
 .update-short {
   font-weight: 700;
@@ -967,8 +969,9 @@ h3 { font-size: 1.1rem; margin: 1rem 0 0.5rem; }
 }
 
 .date-fresh {
-  font-weight: 700;
-  color: var(--rb-teal);
+  color: inherit;
+  font-weight: inherit;
+  border: none;
 }
 
 /* Mermaid diagrams */

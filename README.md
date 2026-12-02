@@ -122,12 +122,46 @@ Campos comuns a todos:
 | `summary` | Contexto operacional em uma frase (banner) |
 | `ihm_compat_min` / `ihm_compat_max` | Só em Main (`null` se não aplicável) |
 | `main_compat_min` / `main_compat_max` | Só em IHM (`null` se não aplicável) |
-| `status` | `recomendada` \| `estavel` \| `danificada` \| `descontinuada` |
+| `status` | `test` \| `recomendada` \| `estavel` \| `danificada` \| `descontinuada` |
 | `released_at` | Data de release |
 | `still_supported` | `true` / `false` |
 | `low_risk` | Só em `descontinuada`: `true` quando saiu do ciclo por existir uma sucessora e é aceitável voltar para ela |
 | `known_issues` | Bugs conhecidos da versão (lista); renderiza em qualquer status |
 | `added` / `fixed` / `changed` | Changelog (listas; omita as vazias se preferir) |
+
+`impact`: `none` \| `recommended` \| `group_specific` \| `mandatory` \| `test`
+
+Use `status: test` + `impact: test` para builds sob validação. Não use `teste` no status da versão — esse valor é do roadmap (aba Futuro). Enquanto a versão estiver em teste, mantenha a Recomendada anterior como `recomendada`.
+
+#### Template — `test`
+
+Build sob validação (lab ou campo). Não é referência de produção.
+
+```yaml
+---
+product: fw_rb_main
+product_name: "fw-rb-main — Placa principal"
+version: "v2.29.0-1"
+summary: "Build em validação de campo. Não usar como referência de produção."
+ihm_compat_min: "v3.5.0-1"
+ihm_compat_max: null
+status: test
+impact: test
+released_at: 2026-12-01
+replaces: "v2.28.1-1"
+recommended_for:
+  - "Máquinas liberadas pela engenharia para o teste"
+not_required_for:
+  - "Parque em produção fora do escopo do teste"
+still_supported: true
+added:
+  - "..."
+fixed:
+  - "..."
+changed:
+  - "..."
+---
+```
 
 #### Template — `recomendada`
 
@@ -142,7 +176,7 @@ summary: "Versão de referência atual para produção. Consolida correções de
 ihm_compat_min: null
 ihm_compat_max: null
 status: recomendada
-impact: recommended          # none | recommended | group_specific | mandatory
+impact: recommended          # none | recommended | group_specific | mandatory | test
 released_at: 2026-08-19
 replaces: "v2.25.2-1"
 recommended_for:

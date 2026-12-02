@@ -38,6 +38,7 @@
   {% endif %}
 
   {% for doc in coll %}
+    {% unless doc.published == false %}
     {% assign ver_cmp = doc.version | downcase %}
     {% if ver_cmp.size > 0 and ver_cmp[0] == 'v' %}
       {% assign ver_cmp = ver_cmp | slice: 1, 200 %}
@@ -67,6 +68,7 @@
         {% assign match_date = doc.released_at %}
       {% endif %}
     {% endif %}
+    {% endunless %}
   {% endfor %}
 
   {% if match_url %}

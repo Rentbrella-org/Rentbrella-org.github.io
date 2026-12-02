@@ -13,7 +13,8 @@ Este portal traduz as releases técnicas em **contexto operacional**: o estado d
 
 ```mermaid
 flowchart LR
-    lancamento[Lançamento] --> recomendada[Recomendada]
+    lancamento[Lançamento] --> teste[Teste]
+    teste --> recomendada[Recomendada]
     recomendada --> estavel[Estável]
     estavel --> riscoBaixo[Descontinuada - risco baixo]
     estavel --> descontinuada[Descontinuada]
@@ -31,6 +32,10 @@ Cada status descreve o **estado atual** da versão. A decisão de instalar, mant
     <tr><th>Status</th><th>Estado da versão</th></tr>
   </thead>
   <tbody>
+    <tr>
+      <td>{% include status-badge.html status='test' %}</td>
+      <td>Versão em validação. Não use no parque em geral — só em máquinas liberadas pela engenharia para o teste. A Recomendada atual continua sendo a referência de produção.</td>
+    </tr>
     <tr>
       <td>{% include status-badge.html status='recomendada' %}</td>
       <td>Versão de referência no momento: validada para produção, alinhada ao parque atual e indicada pela engenharia para novas instalações e atualizações de rotina.</td>
@@ -56,11 +61,12 @@ Cada status descreve o **estado atual** da versão. A decisão de instalar, mant
 
 ### Resumo rápido
 
-1. **Recomendada** — referência atual da engenharia (validada, alinhada ao parque, indicada para novas instalações e atualizações).
-2. **Estável** — sem problema conhecido específico dela; já há uma referência mais nova, ou só é útil para um modelo, tipo de máquina ou cliente específico.
-3. **Danificada** — problema crítico conhecido; risco operacional nessa versão.
-4. **Descontinuada** — fora de suporte e fora do conjunto indicado para o parque.
-5. **Descontinuada + Risco baixo** — fora do conjunto indicado, mas saiu por existir uma mais nova e não por falha grave; é aceitável voltar para ela.
+1. **Teste** — em validação; uso só com liberação da engenharia. A Recomendada atual segue como referência de produção.
+2. **Recomendada** — referência atual da engenharia (validada, alinhada ao parque, indicada para novas instalações e atualizações).
+3. **Estável** — sem problema conhecido específico dela; já há uma referência mais nova, ou só é útil para um modelo, tipo de máquina ou cliente específico.
+4. **Danificada** — problema crítico conhecido; risco operacional nessa versão.
+5. **Descontinuada** — fora de suporte e fora do conjunto indicado para o parque.
+6. **Descontinuada + Risco baixo** — fora do conjunto indicado, mas saiu por existir uma mais nova e não por falha grave; é aceitável voltar para ela.
 
 ## Status do roadmap (aba Futuro)
 
@@ -134,6 +140,10 @@ flowchart LR
       <td>{% include impact-badge.html impact='mandatory' %}</td>
       <td>Atualização necessária por mudança incompatível com a versão anterior ou por requisito de segurança.</td>
     </tr>
+    <tr>
+      <td>{% include impact-badge.html impact='test' %}</td>
+      <td>Não aplicar no parque em geral. A versão está em validação; só a engenharia libera o uso em máquinas de teste.</td>
+    </tr>
   </tbody>
 </table>
 
@@ -143,5 +153,6 @@ flowchart LR
 - **Descontinuada não é sinônimo de risco alto** — o selo `Risco baixo` separa a versão que saiu do ciclo por ter uma sucessora da versão que saiu sem essa garantia. Só a primeira é candidata a retorno, e mesmo nela vale ler os bugs conhecidos antes.
 - **O portal informa, não decide** — o banner e o status descrevem o estado da versão; a operação decide no cenário de cada máquina.
 - **Compatibilidade cruzada Main ↔ IHM** — consulte a [tabela de compatibilidade]({{ '/releases/compatibility/' | relative_url }}) antes de combinar versões da placa e da tela.
-- **Roadmap ≠ produção** — semestres em [Futuro]({{ '/releases/futuro/' | relative_url }}) não são versões instaláveis; só entram no parque após o lançamento nas páginas de versões.
+- **Teste ≠ Recomendada** — versão com status `test` pode existir na lista oficial enquanto a Recomendada atual permanece; o teste costuma ficar uma versão à frente. Impacto `test` reforça: não aplicar no parque em geral.
+- **Roadmap ≠ produção** — semestres em [Futuro]({{ '/releases/futuro/' | relative_url }}) não são versões instaláveis; só entram no parque após o lançamento nas páginas de versões. Versão com status operacional `test` já tem página própria, mas ainda não é a referência de produção.
 - **Conteúdo preliminar** — alguns campos podem estar provisórios até validação pela equipe; em caso de dúvida, confirme com a engenharia.

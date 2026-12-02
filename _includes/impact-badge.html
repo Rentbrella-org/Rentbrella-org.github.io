@@ -3,6 +3,7 @@
 {% when 'recommended' %}{% assign label = 'Recomendado' %}{% assign css = 'recommended' %}
 {% when 'group_specific' %}{% assign label = 'Grupo específico' %}{% assign css = 'group' %}
 {% when 'mandatory' %}{% assign label = 'Obrigatório' %}{% assign css = 'mandatory' %}
+{% when 'test' %}{% assign label = 'Em teste' %}{% assign css = 'test' %}
 {% else %}{% assign label = include.impact %}{% assign css = include.impact %}
 {% endcase %}
 <span class="badge badge-impact-{{ css }}">{{ label }}</span>

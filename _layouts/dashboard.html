@@ -9,9 +9,9 @@ layout: default
 </header>
 
 {% if page.product == 'fw_rb_main' %}
-  {% assign versions = site.fw_rb_main_versions | sort: 'released_at' | reverse %}
+  {% assign versions = site.fw_rb_main_versions | where_exp: "v", "v.published != false" | sort: 'released_at' | reverse %}
 {% elsif page.product == 'ihm' %}
-  {% assign versions = site.ihm_versions | sort: 'released_at' | reverse %}
+  {% assign versions = site.ihm_versions | where_exp: "v", "v.published != false" | sort: 'released_at' | reverse %}
 {% else %}
   {% assign versions = nil %}
 {% endif %}

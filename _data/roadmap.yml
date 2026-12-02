@@ -23,10 +23,10 @@ releases:
 
   - year: 2026
     semester: 2
-    version: null
-    status: conceito
-    expected_release: null
-    date_updated_at: 2026-09-09
+    version: "fw-rb-main-teste-v2.29.0-1"
+    status: teste
+    expected_release: 2026-12-01
+    date_updated_at: 2026-12-01
     summary: "Nova forma da máquina responder a problemas de hardware."
     planned_features:
       - "Remoção da tela de erro 21"
@@ -41,7 +41,7 @@ releases:
     status: planejada
     expected_release: null
     date_updated_at: null
-    summary: ""
+    summary: "Otimização da memória flash"
     planned_features: []
 
   - year: 2027
@@ -72,25 +72,15 @@ releases:
     planned_features: []
 
 active_tests:
-  - name: "telemetria offline via qr code"
+  - name: "validação v2.29.0-1 com ihm v3.5.0-1"
     main:
-      - "v2.27.5-1"
+      - "v2.29.0-1"
     ihm:
-      - "v3.3.0-1"
-    started_at: 2026-07-01
-    expected_end: 2026-11-01
-    notes: ""
-    target_release: "2026-S2"
-  
-  - name: "placas led para máquinas rb-03"
-    main:
-      - "v2.27.5-1-lb-rb03"
-    ihm:
-      - "v3.2.1-1"
-    started_at: null
-    expected_end: 2026-07-31
-    notes: "Esse teste não foi para a versão 2.28.0-1, mas é recomendado para máquinas modelo RB-03 com placas LED."
-    target_release: "2026-S2"
+      - "v3.5.0-1"
+    started_at: 2026-12-01
+    expected_end: null
+    notes: "Conjunto em validação. Só a engenharia libera o uso; não é o par recomendado de produção."
+    target_release: "v2.29.0-1"
 
 finished_tests:
   - name: "funcionalidade dos slots"
@@ -127,5 +117,25 @@ finished_tests:
     finished_at: 2026-08-19
     notes: ""
     target_release: "v2.28.1-1"
+
+  - name: "telemetria offline via qr code"
+    main:
+      - "v2.27.5-1"
+    ihm:
+      - "v3.3.0-1"
+    started_at: 2026-07-01
+    finished_at: 2026-11-01
+    notes: ""
+    target_release: "2026-S2"
+  
+  - name: "placas led para máquinas rb-03"
+    main:
+      - "v2.27.5-1-lb-rb03"
+    ihm:
+      - "v3.2.1-1"
+    started_at: null
+    finished_at: 2026-07-31
+    notes: "Esse teste não foi para a versão 2.28.0-1, mas é recomendado para máquinas modelo RB-03 com placas LED."
+    target_release: "2026-S2"
 
 
