@@ -7,9 +7,9 @@
 {% endcomment %}
 
 {% if include.product == 'fw_rb_main' %}
-  {% assign versions = site.fw_rb_main_versions %}
+  {% assign versions = site.fw_rb_main_versions | where_exp: "v", "v.published != false" %}
 {% elsif include.product == 'ihm' %}
-  {% assign versions = site.ihm_versions %}
+  {% assign versions = site.ihm_versions | where_exp: "v", "v.published != false" %}
 {% endif %}
 
 {% assign rec = versions | sort: "released_at" | reverse | where: "status", "recomendada" | first %}

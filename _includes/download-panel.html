@@ -30,12 +30,12 @@
   {% for dl_group in dl_groups %}
     {% if dl_group == 'fw_rb_main' %}
       {% assign dl_items = site.data.downloads.fw_rb_main %}
-      {% assign dl_versions = site.fw_rb_main_versions %}
+      {% assign dl_versions = site.fw_rb_main_versions | where_exp: "v", "v.published != false" %}
       {% assign dl_group_title = 'fw-rb-main — Placa principal' %}
       {% assign dl_group_url = '/fw-rb-main/' %}
     {% else %}
       {% assign dl_items = site.data.downloads.ihm %}
-      {% assign dl_versions = site.ihm_versions %}
+      {% assign dl_versions = site.ihm_versions | where_exp: "v", "v.published != false" %}
       {% assign dl_group_title = 'IHM — Tela de interface' %}
       {% assign dl_group_url = '/ihm/' %}
     {% endif %}
